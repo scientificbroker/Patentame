@@ -101,6 +101,8 @@ EJEMPLO:
 
 ### FASE 3: Evaluación Berkus (Heurística de Riesgo)
 
+> Si la patente ya fue concedida o está en fase avanzada (no una idea temprana sin documentar), cruzar este resultado con el Patent Score de `METODOLOGIA_EVTT.md` sección 8 (scoring Legal/Tecnológico/Mercado + NPV por escenarios), que es más específico legalmente que Berkus.
+
 **Qué es y qué NO es:**
 
 > "Berkus es una herramienta de **evaluación de riesgo**, no un **valorador automático**.
