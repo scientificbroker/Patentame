@@ -8,6 +8,7 @@
 5. ZOPA: Cálculo vs Negociación
 6. Términos de licencia: Los 10 elementos
 7. Trazabilidad de datos
+8. Complemento para patentes ya concedidas: modelo Valorativo (scoring Legal/Tecnológico/Mercado + NPV por escenarios)
 
 ---
 
@@ -708,6 +709,60 @@ CADA NÚMERO debe tener:
 
 ---
 
+## 8. Complemento para patentes ya concedidas: modelo Valorativo (scoring Legal/Tecnológico/Mercado + NPV por escenarios)
+
+### Cuándo usar esto en vez de (o además de) Berkus
+
+Berkus (sección 3) está pensado para tecnología temprana (TRL < 6) sin datos históricos ni comparables confiables: evalúa idea, prototipo, equipo, relaciones estratégicas y eficiencia de capital. Es la herramienta correcta cuando la patente todavía no existe o recién se solicitó.
+
+Cuando la patente **ya fue concedida o está en fase avanzada** y existen datos de mercado razonables (precio de producto comparable, tasa de crecimiento del sector, regalías de referencia), conviene complementarlo con el modelo de Freitas y de Oliveira Junior (2023), "Assessment and valuation of technologies, development and application of Valorativo software", publicado en *Innovation & Management Review* (Emerald, CC BY 4.0), que a su vez aplica la metodología híbrida de Soares (2018) inspirada en el software IPscore de la EPO. Este modelo es más legal y específico de patentes que Berkus (evalúa fortaleza legal, alcance de reivindicaciones y cobertura geográfica directamente, no solo "¿está documentado?").
+
+### 8.1 Patent Score: scoring ponderado en tres dimensiones (AHP)
+
+Cada criterio se compone de sub-criterios calificados en escala tipo Likert (1-5) y ponderados mediante AHP (Analytic Hierarchy Process); los pesos deben calibrarse con el propio contexto (sector, mercado, consultores), nunca copiarse como universales:
+
+| Dimensión | Sub-criterios (ejemplos de la fuente) |
+| --- | --- |
+| **A. Valor Legal** | Estado de la patente, fortaleza de la posición legal, vigencia restante, alcance de las reivindicaciones, cobertura geográfica |
+| **B. Valor Tecnológico** | Unicidad de la tecnología, superioridad frente a sustitutos, nivel de validación/testeo, tiempo a mercado, facilidad de copia o imitación, dependencia de acuerdos de licencia de terceros |
+| **C. Condiciones de Mercado** | Opciones de mercado, tasa de crecimiento del sector, expectativa de vida comercial de la patente, productos competidores activos, permisos o licencias que exige la comercialización |
+
+```
+Patent Score = (Σ wiA·xiA)·wA + (Σ wiB·xiB)·wB + (Σ wiC·xiC)·wC
+
+donde:
+  xi = calificación (1-5) del sub-criterio i
+  wi = peso del sub-criterio dentro de su dimensión (AHP)
+  wA, wB, wC = peso de cada dimensión (Legal / Tecnológico / Mercado)
+```
+
+Uso recomendado: como **chequeo cruzado** de Berkus para patentes ya concedidas, no como reemplazo. Si Berkus da confianza alta pero el Patent Score sale bajo en "Valor Legal" (p. ej. reivindicaciones muy angostas o vigencia corta), es una señal de alerta que Berkus por sí solo no captura.
+
+### 8.2 NPV por escenarios con árbol de decisión
+
+El flujo de caja de regalías se calcula como:
+
+```
+FCt = (Q × CAGRt × P × TR) − I
+
+donde:
+  Q  = cantidad de ventas estimada para el segmento de mercado
+  CAGRt = tasa de crecimiento anual compuesta acumulada al año t
+  P  = precio unitario del producto
+  TR = tasa de regalía
+  I  = inversión/costos asociados a la tecnología
+```
+
+descontado a una tasa Rj = Rf + β·(Rm − Rf) (estilo CAPM: tasa libre de riesgo + sensibilidad del activo al mercado × prima de mercado).
+
+La fuente agrega un **árbol de decisión de 4 dimensiones de riesgo**, cada una ponderada 25% (etapa de desarrollo tecnológico, tamaño de mercado, éxito tecnológico reportado, competencia), evaluada bajo 3 escenarios por dimensión (optimista 25%, realista 50%, pesimista 25%), para llegar a un NPV final ponderado. Esto es una forma más granular y explícita de hacer lo que la sección 4 (VC Method) de este documento ya pide de forma simplificada: "ajustar por escenarios, no asumir un único número". Puede usarse como plantilla concreta para la hoja de sensibilidad del Excel de 14 hojas.
+
+### 8.3 Límite de este complemento
+
+El estudio originial valida el modelo con solo 10 patentes de 3 sectores (ingeniería, farmacéutica, biotecnología) en instituciones públicas de investigación brasileñas, y los pesos AHP se obtuvieron encuestando consultores de mercado de esos sectores. No son pesos universales ni transferibles sin ajuste a Perú/LATAM: úsese la estructura (las tres dimensiones, la fórmula, el árbol de decisión a 4 factores) y recalíbrense los pesos y las escalas con datos propios, igual que ya se exige para los multiplicadores sectoriales de Berkus (sección 3) y los benchmarks del VC Method (sección 4).
+
+---
+
 ## Resumen: Marco EVTT Riguroso
 
 ```
@@ -720,10 +775,16 @@ CADA NÚMERO debe tener:
    ├─ NO es valuación automática
    └─ Informa confianza en supuestos
 
+2bis. (Si la patente ya está concedida/avanzada) CRUZAR CON PATENT SCORE
+   ├─ 3 dimensiones ponderadas por AHP: Legal, Tecnológico, Mercado
+   ├─ Más específico legalmente que Berkus (reivindicaciones, vigencia, cobertura)
+   └─ Señala alertas que Berkus no ve (ej. reivindicaciones angostas)
+
 3. CALCULAR CON VC METHOD (SI APLICA)
    ├─ 17 pasos, parámetros ajustados a tu contexto
    ├─ NO es "la valuación correcta"
-   └─ Genera pre-money si supuestos ocurren
+   ├─ Genera pre-money si supuestos ocurren
+   └─ Opcional: usar el árbol de decisión de 4 factores x 3 escenarios (sección 8.2) para la sensibilidad
 
 4. NEGOCIAR ZOPA (NO CALCULAR)
    ├─ Basada en BATNA de ambas partes
@@ -740,3 +801,5 @@ CADA NÚMERO debe tener:
    ├─ Changelog de versiones
    └─ Refencias de cada número
 ```
+
+**Fuente del complemento de la sección 8**: Freitas, R. A. B. de, & de Oliveira Junior, A. M. (2023). Assessment and valuation of technologies, development and application of Valorativo software. *Innovation & Management Review*, 20(4), 331-352. https://doi.org/10.1108/INMR-06-2021-0108 (CC BY 4.0), a su vez basado en Soares (2018).
